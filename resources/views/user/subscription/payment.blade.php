@@ -258,12 +258,37 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;}
                 <p class="pay-amount-label">Total Amount Due</p>
                 <div class="pay-amount-value">
                     <span class="pay-amount-currency">₹</span>
-                    <span>{{ number_format($plan->price) }}</span>
+                    <span>{{ number_format($finalAmount) }}</span>
                 </div>
                 <p class="pay-amount-note">
                    {{ $plan->duration_days }} Days Access
                 </p>
             </div>
+
+            @if($discount > 0)
+
+<div class="mt-3">
+
+    <div class="d-flex justify-content-between">
+        <span>Original Price</span>
+        <span>₹{{ $plan->price }}</span>
+    </div>
+
+    <div class="d-flex justify-content-between text-success">
+        <span>Coupon ({{ $coupon->code }})</span>
+        <span>-₹{{ $discount }}</span>
+    </div>
+
+    <hr>
+
+    <div class="d-flex justify-content-between fw-bold">
+        <span>Total Payable</span>
+        <span>₹{{ $finalAmount }}</span>
+    </div>
+
+</div>
+
+@endif
 
             {{-- ── PLAN INCLUDES ── --}}
             <div class="pay-includes">
@@ -295,10 +320,10 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;}
                     <script
                         src="https://checkout.razorpay.com/v1/checkout.js"
                         data-key="{{ config('services.razorpay.key') }}"
-                        data-amount="{{ $plan->price * 100 }}"
+                        data-amount="{{ $finalAmount * 100 }}"
                         data-currency="INR"
                         data-order_id="{{ $order['id'] }}"
-                        data-buttontext="🔒 Pay ₹{{ number_format($plan->price) }} Securely"
+                        data-buttontext="🔒 Pay ₹{{ number_format($finalAmount) }} Securely"
                         data-theme.color="#F4720B">
                     </script>
                 </form>

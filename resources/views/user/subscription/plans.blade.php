@@ -612,6 +612,13 @@ h1,h2,h3,h4{
                 placeholder="Enter Coupon Code">
 
         </div>
+        <div class="coupon-preview mt-2">
+    @if(old('coupon_code'))
+        <small class="text-success">
+            Coupon Applied
+        </small>
+    @endif
+</div>
 
         <button
             type="submit"

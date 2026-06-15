@@ -142,14 +142,16 @@ public function pay(Request $request)
 
     ]);
 
-    return view(
-        'user.subscription.payment',
-        compact(
-            'plan',
-            'order',
-            'finalAmount'
-        )
-    );
+  return view(
+    'user.subscription.payment',
+    compact(
+        'plan',
+        'order',
+        'finalAmount',
+        'discount',
+        'coupon'
+    )
+);
 }
 
     public function success(Request $request)
