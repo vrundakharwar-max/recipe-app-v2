@@ -11,7 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //   
+        if (! Schema::hasColumn('recipes', 'category_id')) {
+            Schema::table('recipes', function (Blueprint $table) {
+                $table->foreignId('category_id')
+                    ->nullable()
+                    ->after('user_id')
+                    ->constrained('categories')
+                    ->nullOnDelete();
+            });
+        }
     }
 
     /**
@@ -19,6 +27,11 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        if (Schema::hasColumn('recipes', 'category_id')) {
+            Schema::table('recipes', function (Blueprint $table) {
+                $table->dropForeign(['category_id']);
+                $table->dropColumn('category_id');
+            });
+        }
     }
 };

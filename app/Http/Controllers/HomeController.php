@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Category;
+use App\Models\CookingVideo;
 use App\Models\Recipe;
 use App\Models\Subscription;
 
@@ -19,9 +20,15 @@ class HomeController extends Controller
         ->latest()
         ->get();
 
+    $cookingVideos = CookingVideo::with(['user','category'])
+        ->where('status','approved')
+        ->latest()
+        ->take(8)
+        ->get();
+
     return view(
         'user.home',
-        compact('categories','recipes')
+        compact('categories','recipes','cookingVideos')
     );
 }
 

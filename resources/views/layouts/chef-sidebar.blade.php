@@ -16,6 +16,17 @@
         Add Recipe
     </a>
 
+    <a href="{{ route('chef.videos.index') }}"
+       class="{{ request()->is('chef/videos*') ? 'active' : '' }}">
+        <i class="fa fa-video"></i>
+        Watch &amp; Cook Videos
+    </a>
+
+    <a href="{{ route('chef.videos.create') }}">
+        <i class="fa fa-plus-circle"></i>
+        Add Video
+    </a>
+
     <a href="{{ route('chef.profile') }}">
         <i class="fa fa-user"></i>
         Profile

@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            
-            // $table->string('profile_image')
-            //       ->nullable()
-            //       ->after('email');
-
-        });
+        if (! Schema::hasColumn('users', 'profile_image')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->string('profile_image')
+                    ->nullable()
+                    ->after('email');
+            });
+        }
     }
 
     /**
@@ -25,8 +25,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            //
-        });
+        if (Schema::hasColumn('users', 'profile_image')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->dropColumn('profile_image');
+            });
+        }
     }
 };

@@ -42,6 +42,15 @@
 
     </a>    
 
+    <a href="{{ route('admin.videos.index') }}"
+       class="{{ request()->is('admin/videos*') ? 'active' : '' }}">
+
+        <i class="fa fa-video"></i>
+
+        Watch &amp; Cook Videos
+
+    </a>
+
     <a href="/admin/categories"
        class="{{ request()->is('admin/categories') ? 'active' : '' }}">
 

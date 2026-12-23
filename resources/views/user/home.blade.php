@@ -457,7 +457,7 @@
                     <a href="#recipes" class="btn-primary-orange">
                         <i class="bi bi-compass"></i> Explore Recipes
                     </a>
-                    <a href="#" class="btn-outline-dark-food">
+                    <a href="#watch-and-cook" class="btn-outline-dark-food">
                         <i class="bi bi-play-circle"></i> Watch &amp; Cook
                     </a>
                 </div>
@@ -661,7 +661,7 @@
 
                 <span class="recipe-meta-item">
                     <i class="bi bi-clock"></i>
-                    {{ $recipe->cooking_time ?? 30 }} min
+                    {{ $recipe->cook_time ?? 30 }} min
                 </span>
 
                 <span class="recipe-meta-item">
@@ -706,6 +706,126 @@
         </div>
     </div>
 </section>
+
+
+<!-- WATCH & COOK VIDEO SECTION -->
+<section class="py-5" id="watch-and-cook" style="background:linear-gradient(180deg,#FFF8EE 0%,#FDF6EC 100%);">
+    <div class="container py-3">
+        <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-2" data-aos="fade-up">
+            <div>
+                <p class="section-eyebrow"><i class="bi bi-play-circle-fill me-1"></i> Video Tutorials</p>
+                <h2 class="section-title mb-0">Watch &amp;<br><em>Cook</em> Along</h2>
+            </div>
+            <a href="{{ route('watch.cook') }}" class="view-all-link">All Videos <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <p class="section-sub mb-4" data-aos="fade-up" data-aos-delay="80">
+            Step-by-step cooking videos from our chefs &amp; kitchen team — press play and start cooking!
+        </p>
+
+        <div class="row g-4">
+            @forelse($cookingVideos as $video)
+                <div class="col-sm-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="60">
+                    <div class="recipe-card h-100 d-flex flex-column">
+                        <div class="recipe-img-wrap position-relative"
+                             style="cursor:pointer;"
+                             data-bs-toggle="modal"
+                             data-bs-target="#homeWatchVideoModal"
+                             data-title="{{ $video->title }}"
+                             data-type="{{ $video->isUpload() ? 'upload' : ($video->embed_url ? 'embed' : 'direct') }}"
+                             data-src="{{ $video->embed_url ?? $video->video_source_url }}"
+                             data-detail="{{ route('watch.cook.show', $video->slug) }}">
+                            @if($video->thumbnail_url)
+                                <img src="{{ $video->thumbnail_url }}" alt="{{ $video->title }}">
+                            @else
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center" style="min-height:190px;background:linear-gradient(135deg,#2C1A0E,#1A1209);">
+                                    <i class="bi bi-film text-white-50" style="font-size:2.8rem;"></i>
+                                </div>
+                            @endif
+
+                            <div style="position:absolute;inset:0;background:rgba(26,18,9,.32);display:flex;align-items:center;justify-content:center;">
+                                <span style="width:54px;height:54px;border-radius:50%;background:var(--saffron,#F4720B);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 8px 24px rgba(244,114,11,.45);padding-left:3px;">
+                                    <i class="bi bi-play-fill"></i>
+                                </span>
+                            </div>
+
+                            <div class="recipe-badges">
+                                @if($video->category)
+                                    <span class="badge-cuisine">{{ $video->category->name }}</span>
+                                @endif
+                                @if($video->duration)
+                                    <span class="badge-premium" style="background:rgba(26,18,9,.85);color:#fff;">
+                                        <i class="bi bi-clock me-1"></i>{{ $video->duration }}
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+
+                        <div class="recipe-card-body d-flex flex-column flex-grow-1">
+                            <div class="recipe-category-tag">
+                                {{ $video->category->name ?? 'Cooking Video' }}
+                            </div>
+                            <h3 class="recipe-card-title">
+                                <a href="{{ route('watch.cook.show', $video->slug) }}" class="text-decoration-none" style="color:inherit;">
+                                    {{ $video->title }}
+                                </a>
+                            </h3>
+                            <div class="recipe-card-footer mt-auto">
+                                <div class="recipe-author">
+                                    <div class="author-avatar-initials">
+                                        {{ strtoupper(substr($video->user->name ?? 'C', 0, 2)) }}
+                                    </div>
+                                    <span class="author-name">{{ $video->user->name ?? 'Chef' }}</span>
+                                </div>
+                                <span class="text-muted small"><i class="bi bi-eye me-1"></i>{{ $video->views }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="col-12">
+                    <div class="text-center py-5 rounded-4 border" style="background:#fff;">
+                        <i class="bi bi-play-btn text-muted" style="font-size:3rem;"></i>
+                        <h4 class="mt-3 mb-2">Cooking Videos Coming Soon!</h4>
+                        <p class="text-muted mb-3">Our chefs and admin team can now upload Watch &amp; Cook videos from their dashboards.</p>
+                        <a href="{{ route('watch.cook') }}" class="btn-primary-orange text-decoration-none d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-play-circle"></i> Open Watch &amp; Cook Page
+                        </a>
+                    </div>
+                </div>
+            @endforelse
+        </div>
+
+        @if($cookingVideos->count() > 0)
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="{{ route('watch.cook') }}" class="btn-load-more">
+                    Explore All Videos
+                </a>
+            </div>
+        @endif
+    </div>
+</section>
+
+<!-- Home Watch & Cook Video Modal -->
+<div class="modal fade" id="homeWatchVideoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-0 rounded-4 overflow-hidden">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title mb-0" id="homeWatchVideoTitle">Watch &amp; Cook</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="ratio ratio-16x9 bg-black" id="homeWatchVideoBody"></div>
+            </div>
+            <div class="modal-footer border-secondary justify-content-between">
+                <a href="#" id="homeWatchVideoDetailLink" class="btn btn-warning btn-sm fw-semibold">
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Full Video Page
+                </a>
+                <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 <!-- PREMIUM SECTION -->
@@ -907,6 +1027,36 @@
 AOS.init({
     once: true,
     duration: 800
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+    const homeModal = document.getElementById('homeWatchVideoModal');
+    if (!homeModal) return;
+
+    const modalTitle = document.getElementById('homeWatchVideoTitle');
+    const modalBody = document.getElementById('homeWatchVideoBody');
+    const detailLink = document.getElementById('homeWatchVideoDetailLink');
+
+    homeModal.addEventListener('show.bs.modal', function (event) {
+        const trigger = event.relatedTarget;
+        const title = trigger.getAttribute('data-title');
+        const type = trigger.getAttribute('data-type');
+        const src = trigger.getAttribute('data-src');
+        const detail = trigger.getAttribute('data-detail');
+
+        modalTitle.textContent = title;
+        detailLink.setAttribute('href', detail);
+
+        if (type === 'embed') {
+            modalBody.innerHTML = '<iframe src="' + src + '&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+        } else {
+            modalBody.innerHTML = '<video controls autoplay class="w-100 h-100"><source src="' + src + '">Your browser does not support video playback.</video>';
+        }
+    });
+
+    homeModal.addEventListener('hidden.bs.modal', function () {
+        modalBody.innerHTML = '';
+    });
 });
 </script>
 

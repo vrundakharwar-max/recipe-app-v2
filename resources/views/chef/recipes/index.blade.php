@@ -151,6 +151,36 @@
 
             
 
+                @empty
+
+                <tr>
+
+                    <td colspan="7" class="text-center">
+
+                        No Recipes Found
+
+                    </td>
+
+                </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+        <div class="mt-3">
+
+            {{ $recipes->links() }}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@foreach($recipes as $recipe)
                 <!-- View Modal -->
 
 <div class="modal fade"
@@ -302,7 +332,9 @@
     </div>
 
 </div>
-
+        </div>
+    </div>
+</div>
 
                 <!-- Edit Modal -->
 
@@ -343,6 +375,20 @@
                                                name="title"
                                                class="form-control"
                                                value="{{ $recipe->title }}">
+
+                                    </div>
+
+                                    <div class="mb-3">
+
+                                        <label>Category</label>
+
+                                        <select name="category_id" class="form-control">
+                                            @foreach($categories as $category)
+                                                <option value="{{ $category->id }}" {{ $recipe->category_id == $category->id ? 'selected' : '' }}>
+                                                    {{ $category->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
 
                                     </div>
 
@@ -470,32 +516,6 @@
 
                 </div>
 
-                @empty
-
-                <tr>
-
-                    <td colspan="7" class="text-center">
-
-                        No Recipes Found
-
-                    </td>
-
-                </tr>
-
-                @endforelse
-
-            </tbody>
-
-        </table>
-
-        <div class="mt-3">
-
-            {{ $recipes->links() }}
-
-        </div>
-
-    </div>
-
-</div>
+@endforeach
 
 @endsection

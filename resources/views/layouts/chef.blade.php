@@ -202,14 +202,16 @@
 
 </div>
 <script type="module">
-window.Echo.private('App.Models.User.{{ auth()->id() }}')
-    .notification((notification) => {
+if (window.Echo) {
+    window.Echo.private('App.Models.User.{{ auth()->id() }}')
+        .notification((notification) => {
 
-        alert(notification.message);
+            alert(notification.message);
 
-        console.log(notification);
+            console.log(notification);
 
-    });
+        });
+}
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

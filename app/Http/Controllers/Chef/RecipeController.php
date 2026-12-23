@@ -52,9 +52,11 @@ $avgRating = $recipe->ratings()->avg('rating');
         auth()->id()
     )->latest()->paginate(5);
 
+    $categories = Category::all();
+
     return view(
         'chef.recipes.index',
-        compact('recipes')
+        compact('recipes', 'categories')
     );
 }
     public function create()
@@ -106,6 +108,9 @@ $avgRating = $recipe->ratings()->avg('rating');
     $recipe = Recipe::findOrFail($id);
 
     $recipe->title = $request->title;
+    if ($request->filled('category_id')) {
+        $recipe->category_id = $request->category_id;
+    }
     $recipe->description = $request->description;
     $recipe->ingredients = $request->ingredients;
     $recipe->instructions = $request->instructions;

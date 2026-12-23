@@ -22,6 +22,9 @@ use App\Http\Controllers\Admin\PaymentController;
 
 use App\Http\Controllers\User\RatingController;
 use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\CookingVideoController;
+use App\Http\Controllers\Chef\CookingVideoController as ChefCookingVideoController;
+use App\Http\Controllers\Admin\CookingVideoController as AdminCookingVideoController;
 
 // use Illuminate\Support\Facades\Mail;
 
@@ -166,6 +169,27 @@ Route::get('/subscriptions/expire/{id}',
 
 Route::get('/subscriptions/history',
     [AdminSubscriptionController::class, 'history']);
+
+        Route::get('/videos', [AdminCookingVideoController::class, 'index'])
+            ->name('admin.videos.index');
+
+        Route::get('/videos/create', [AdminCookingVideoController::class, 'create'])
+            ->name('admin.videos.create');
+
+        Route::post('/videos/store', [AdminCookingVideoController::class, 'store'])
+            ->name('admin.videos.store');
+
+        Route::post('/videos/update/{id}', [AdminCookingVideoController::class, 'update'])
+            ->name('admin.videos.update');
+
+        Route::get('/videos/approve/{id}', [AdminCookingVideoController::class, 'approve'])
+            ->name('admin.videos.approve');
+
+        Route::get('/videos/reject/{id}', [AdminCookingVideoController::class, 'reject'])
+            ->name('admin.videos.reject');
+
+        Route::get('/videos/delete/{id}', [AdminCookingVideoController::class, 'delete'])
+            ->name('admin.videos.delete');
     });
 
     Route::resource(
@@ -253,6 +277,21 @@ Route::middleware(['auth'])
 Route::post('/profile/update',
     [ChefDashboardController::class, 'updateProfile'])
     ->name('chef.profile.update');
+
+        Route::get('/videos', [ChefCookingVideoController::class, 'index'])
+            ->name('chef.videos.index');
+
+        Route::get('/videos/create', [ChefCookingVideoController::class, 'create'])
+            ->name('chef.videos.create');
+
+        Route::post('/videos/store', [ChefCookingVideoController::class, 'store'])
+            ->name('chef.videos.store');
+
+        Route::post('/videos/update/{id}', [ChefCookingVideoController::class, 'update'])
+            ->name('chef.videos.update');
+
+        Route::get('/videos/delete/{id}', [ChefCookingVideoController::class, 'delete'])
+            ->name('chef.videos.delete');
          
     });
 
@@ -332,6 +371,12 @@ Route::get('/subcategory/{id}',
 
     Route::get('/all-recipes', [HomeController::class, 'allRecipes'])
     ->name('all.recipes');
+
+Route::get('/watch-and-cook', [CookingVideoController::class, 'index'])
+    ->name('watch.cook');
+
+Route::get('/watch-and-cook/{slug}', [CookingVideoController::class, 'show'])
+    ->name('watch.cook.show');
 
     
 
