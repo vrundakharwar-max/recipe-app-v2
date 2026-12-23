@@ -307,13 +307,13 @@
                 <a href="#" class="nav-link active">Home</a>
                 <a href="#recipes" class="nav-link">Recipes</a>
                 <a href="#categories" class="nav-link">Categories</a>
-                <a href="#" class="nav-link">Chefs</a>
+                <a href="#chefs" class="nav-link">Chefs</a>
                    @auth
     <a href="{{ route('subscription.my') }}" class="nav-link">
         My Subscription
     </a>
     @else
-    <a href="#" class="nav-link">
+    <a href="#blog" class="nav-link">
         Blog
     </a>
     @endauth
@@ -414,7 +414,7 @@
                 <a href="#" class="nav-link">Home</a>
                 <a href="#recipes" class="nav-link">Recipes</a>
                 <a href="#categories" class="nav-link">Categories</a>
-<a href="#" class="nav-link">Chefs</a>
+<a href="#chefs" class="nav-link">Chefs</a>
 
 @auth
 <a href="{{ route('subscription.my') }}" class="nav-link">
@@ -888,6 +888,129 @@
 </section>
 
 
+<!-- OUR CHEFS SECTION -->
+<section class="py-5" id="chefs" style="background:#FFF8EE;">
+    <div class="container py-3">
+        <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-2" data-aos="fade-up">
+            <div>
+                <p class="section-eyebrow"><i class="bi bi-award-fill me-1"></i> Culinary Experts</p>
+                <h2 class="section-title mb-0">Meet Our<br><em>Expert</em> Chefs</h2>
+            </div>
+            <a href="{{ route('all.recipes') }}" class="view-all-link">Explore Recipes <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <p class="section-sub mb-4" data-aos="fade-up" data-aos-delay="80">
+            Learn from passionate chefs sharing authentic, tested recipes every day.
+        </p>
+
+        <div class="row g-4">
+            @forelse($chefs as $chef)
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
+                    <div class="recipe-card p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                @if($chef->profile_image)
+                                    <img src="{{ asset('uploads/profiles/'.$chef->profile_image) }}"
+                                         alt="{{ $chef->name }}"
+                                         style="width:58px;height:58px;border-radius:50%;object-fit:cover;">
+                                @else
+                                    <div style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#F4720B,#E05A00);color:#fff;font-size:1.35rem;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                                        {{ strtoupper(substr($chef->name, 0, 1)) }}
+                                    </div>
+                                @endif
+                                <div>
+                                    <h5 class="mb-1 fw-bold" style="color:var(--charcoal);">{{ $chef->name }}</h5>
+                                    <span class="badge rounded-pill" style="background:rgba(244,114,11,.12);color:var(--saffron);font-size:.75rem;">
+                                        {{ $chef->recipes_count }} {{ Str::plural('Recipe', $chef->recipes_count) }}
+                                    </span>
+                                </div>
+                            </div>
+                            <p class="text-muted small mb-0" style="line-height:1.6;">
+                                {{ $chef->bio ?? 'Passionate chef crafting delicious homemade & gourmet recipes.' }}
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="small text-success fw-semibold"><i class="bi bi-patch-check-fill me-1"></i>Verified Chef</span>
+                            <a href="{{ route('all.recipes') }}" class="text-decoration-none fw-semibold small" style="color:var(--saffron);">
+                                View Dishes <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="col-12 text-center text-muted py-4">No chefs available yet.</div>
+            @endforelse
+        </div>
+    </div>
+</section>
+
+
+<!-- BLOG & COOKING TIPS SECTION -->
+<section class="py-5" id="blog" style="background:#FDF6EC;">
+    <div class="container py-3">
+        <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-2" data-aos="fade-up">
+            <div>
+                <p class="section-eyebrow"><i class="bi bi-journal-richtext me-1"></i> FlavorNest Journal</p>
+                <h2 class="section-title mb-0">Cooking Tips &amp;<br><em>Kitchen</em> Blog</h2>
+            </div>
+            <a href="{{ route('watch.cook') }}" class="view-all-link">Watch Tutorials <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <p class="section-sub mb-4" data-aos="fade-up" data-aos-delay="80">
+            Practical kitchen guides, spice secrets, and time-saving techniques from our chefs.
+        </p>
+
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="60">
+                <div class="recipe-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="badge rounded-pill mb-2" style="background:rgba(244,114,11,.12);color:var(--saffron);">Spice Guide</span>
+                        <h5 class="fw-bold mb-2" style="color:var(--charcoal);">5 Secrets to Restaurant-Style Paneer Gravies</h5>
+                        <p class="text-muted small" style="line-height:1.6;">
+                            Learn how slow-cooked onions, cashew paste, and kasuri methi transform everyday paneer dishes into rich restaurant favorites.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center small text-muted">
+                        <span><i class="bi bi-clock me-1"></i>4 min read</span>
+                        <a href="#recipes" class="fw-semibold text-decoration-none" style="color:var(--saffron);">Try Recipes →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="120">
+                <div class="recipe-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="badge rounded-pill mb-2" style="background:rgba(60,179,113,.12);color:#2E8B57;">Quick Meals</span>
+                        <h5 class="fw-bold mb-2" style="color:var(--charcoal);">20-Minute Weeknight Dinners That Taste Gourmet</h5>
+                        <p class="text-muted small" style="line-height:1.6;">
+                            Prep smart with one-pan pasta, crispy stir-fries, and protein bowls that get dinner on the table fast without sacrificing flavor.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center small text-muted">
+                        <span><i class="bi bi-clock me-1"></i>3 min read</span>
+                        <a href="{{ route('watch.cook') }}" class="fw-semibold text-decoration-none" style="color:var(--saffron);">Watch &amp; Cook →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="180">
+                <div class="recipe-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="badge rounded-pill mb-2" style="background:rgba(244,196,48,.18);color:#9A6700;">Regional Classics</span>
+                        <h5 class="fw-bold mb-2" style="color:var(--charcoal);">Mastering Authentic Gujarati Undhiyu &amp; Locho</h5>
+                        <p class="text-muted small" style="line-height:1.6;">
+                            From balancing green masala to steaming soft surti locho, discover the traditional techniques behind Gujarat's most loved dishes.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center small text-muted">
+                        <span><i class="bi bi-clock me-1"></i>5 min read</span>
+                        <a href="#recipes" class="fw-semibold text-decoration-none" style="color:var(--saffron);">Explore →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
 <!-- NEWSLETTER SECTION -->
 <section class="newsletter-section" id="newsletter">
     <div class="container">
@@ -944,13 +1067,13 @@
                     <li><a href="#recipes"><i class="bi bi-chevron-right"></i>All Recipes</a></li>
                     <li><a href="#categories"><i class="bi bi-chevron-right"></i>Categories</a></li>
                     <li><a href="#"><i class="bi bi-chevron-right"></i>Trending</a></li>
-                    <li><a href="#"><i class="bi bi-chevron-right"></i>Our Chefs</a></li>
+                    <li><a href="#chefs"><i class="bi bi-chevron-right"></i>Our Chefs</a></li>
                     <li>@auth
 <a href="{{ route('subscription.my') }}" class="nav-link">
     My Subscription
 </a>
 @else
-<a href="#" class="nav-link">
+<a href="#blog" class="nav-link">
     Blog
 </a>
 @endauth</li>

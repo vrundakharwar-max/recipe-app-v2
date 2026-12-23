@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\CookingVideo;
 use App\Models\Recipe;
 use App\Models\Subscription;
+use App\Models\User;
 
 
 class HomeController extends Controller
@@ -26,9 +27,14 @@ class HomeController extends Controller
         ->take(8)
         ->get();
 
+    $chefs = User::where('role', 'chef')
+        ->where('chef_status', 'approved')
+        ->withCount(['recipes' => fn ($q) => $q->where('status', 'approved')])
+        ->get();
+
     return view(
         'user.home',
-        compact('categories','recipes','cookingVideos')
+        compact('categories','recipes','cookingVideos','chefs')
     );
 }
 
